@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Roodone — editorial photography portfolio." />
+  <title>Roodone — Photographer</title>
+  <link rel="icon" type="image/png" href="logo/roodone-logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="nav" id="top">
+    <a class="brand" href="#top" aria-label="Roodone home">
+      <img class="brand-logo" src="logo/roodone-logo.png" alt="Roodone Photography">
+    </a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav-links">
+      <span class="menu-label">Menu</span>
+      <span class="menu-lines" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#booking">Book</a>
+      <a href="#contact">Contact</a>
+      <a href="admin.html">Studio</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow reveal">Based in São Paulo · Available worldwide</p>
+        <h1 id="hero-title" class="reveal">Stories in<br><em>light & form.</em></h1>
+      </div>
+      <div class="hero-carousel reveal" aria-roledescription="carousel" aria-label="Selected model photography">
+        <div class="hero-slides" aria-live="polite">
+          <figure class="hero-slide active" aria-label="Slide 1 of 4">
+            <img src="portrait/studio.jpg" alt="Woman posing in a monochrome studio portrait">
+          </figure>
+          <figure class="hero-slide" aria-label="Slide 2 of 4">
+            <img src="portrait/portrait.jpg" alt="Outdoor portrait photographed in natural light">
+          </figure>
+          <figure class="hero-slide" aria-label="Slide 3 of 4">
+            <img src="portrait/outdoor.jpg" alt="Woman posing outdoors in a red dress">
+          </figure>
+          <figure class="hero-slide" aria-label="Slide 4 of 4">
+            <img src="portrait/graduation.jpg" alt="Graduation portrait of a smiling student">
+          </figure>
+        </div>
+        <div class="image-label"><span>Selected portrait</span><b class="hero-slide-count">01 / 04</b></div>
+        <div class="carousel-controls" aria-label="Carousel controls">
+          <button class="carousel-prev" type="button" aria-label="Previous photo">←</button>
+          <button class="carousel-next" type="button" aria-label="Next photo">→</button>
+        </div>
+        <div class="carousel-dots" role="tablist" aria-label="Choose a photograph">
+          <button class="carousel-dot active" type="button" role="tab" aria-label="Show photograph 1" aria-selected="true"></button>
+          <button class="carousel-dot" type="button" role="tab" aria-label="Show photograph 2" aria-selected="false"></button>
+          <button class="carousel-dot" type="button" role="tab" aria-label="Show photograph 3" aria-selected="false"></button>
+          <button class="carousel-dot" type="button" role="tab" aria-label="Show photograph 4" aria-selected="false"></button>
+        </div>
+      </div>
+      <div class="hero-aside reveal">
+        <p>I create honest, cinematic images for people, brands and publications.</p>
+        <a class="text-link" href="#work">Explore portfolio <span>↘</span></a>
+      </div>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Portfolio / 2024—26</p>
+        <h2 id="work-title">Selected <em>work</em></h2>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="filter active" type="button" data-filter="all">All</button>
+          <button class="filter" type="button" data-filter="portrait">Portrait</button>
+          <button class="filter" type="button" data-filter="fashion">Fashion</button>
+          <button class="filter" type="button" data-filter="travel">Travel</button>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <article class="project project-tall reveal" data-category="portrait">
+          <button type="button" class="project-image" aria-label="Open Still / project">
+            <img src="portrait/portrait.jpg" alt="Portrait photograph with natural light">
+            <span class="project-open">View</span>
+          </button>
+          <div class="project-meta"><h3>Still</h3><p>Portrait · 2026</p></div>
+        </article>
+        <article class="project project-wide reveal" data-category="travel">
+          <button type="button" class="project-image" aria-label="Open Between / project">
+            <img src="portrait/outdoor.jpg" alt="Outdoor fashion portrait in a red dress">
+            <span class="project-open">View</span>
+          </button>
+          <div class="project-meta"><h3>Between</h3><p>Travel · 2025</p></div>
+        </article>
+        <article class="project project-square reveal" data-category="fashion">
+          <button type="button" class="project-image" aria-label="Open Nouvelle / project">
+            <img src="portrait/graduation.jpg" alt="Graduation portrait with a burgundy outfit">
+            <span class="project-open">View</span>
+          </button>
+          <div class="project-meta"><h3>Nouvelle</h3><p>Fashion · 2025</p></div>
+        </article>
+        <article class="project project-tall reveal" data-category="portrait">
+          <button type="button" class="project-image" aria-label="Open Mute / project">
+            <img src="portrait/studio.jpg" alt="Monochrome studio portrait seated on a chair">
+            <span class="project-open">View</span>
+          </button>
+          <div class="project-meta"><h3>Mute</h3><p>Portrait · 2024</p></div>
+        </article>
+        <article class="project project-wide reveal" data-category="travel">
+          <button type="button" class="project-image" aria-label="Open Coastline / project">
+            <img src="portrait/portrait.jpg" alt="Editorial portrait in natural light">
+            <span class="project-open">View</span>
+          </button>
+          <div class="project-meta"><h3>Coastline</h3><p>Travel · 2024</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-label="About Roodone">
+      <div class="about-index reveal">02 — About</div>
+      <div class="about-content">
+        <p class="eyebrow reveal">The eye behind the lens</p>
+        <div class="about-grid reveal">
+          <p>I’m Roodone, a portrait and editorial photographer drawn to quiet gestures, imperfect spaces and the beauty of ordinary moments.</p>
+          <p>My approach is collaborative and intuitive—making room for honest expressions while shaping a clear visual language.</p>
+        </div>
+        <a class="text-link" href="#contact">More about me <span>↗</span></a>
+      </div>
+      <figure class="about-image reveal">
+        <img src="photo/Screenshot_20260810_124211_Instagram.jpg.jpeg" alt="Portrait of Roodone wearing a red and black shirt">
+      </figure>
+    </section>
+
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Ways to work together</p>
+        <h2 id="services-title">Selected <em>services</em></h2>
+      </div>
+      <div class="service-list">
+        <article class="service reveal"><span>01</span><h3>Editorial</h3><p>Stories and visual narratives for magazines, publishers and independent journals.</p><b>From $1.200</b></article>
+        <article class="service reveal"><span>02</span><h3>Portrait</h3><p>Personal, artistic portraits for artists, makers and private clients.</p><b>From $600</b></article>
+        <article class="service reveal"><span>03</span><h3>Commercial</h3><p>Campaign and brand imagery with a natural, considered visual point of view.</p><b>Tailored quote</b></article>
+      </div>
+    </section>
+
+    <section class="booking" id="booking" aria-labelledby="booking-title">
+      <div class="booking-heading reveal">
+        <p class="eyebrow">Session reservation</p>
+        <h2 id="booking-title">Book a<br><em>photography session.</em></h2>
+      </div>
+
+      <form class="booking-form reveal" id="booking-form">
+        <div class="booking-fields">
+          <label>
+            Session type
+            <select name="service" required>
+              <option value="Portrait session">Portrait session — from $600</option>
+              <option value="Editorial shoot">Editorial shoot — from $1.200</option>
+              <option value="Commercial campaign">Commercial campaign — tailored quote</option>
+            </select>
+          </label>
+          <label>
+            Preferred date
+            <input name="date" type="date" required>
+          </label>
+          <label>
+            Preferred time
+            <select name="time" required>
+              <option value="09:00">09:00</option>
+              <option value="11:00">11:00</option>
+              <option value="14:00">14:00</option>
+              <option value="16:30">16:30</option>
+            </select>
+          </label>
+          <label>
+            Full name
+            <input name="name" type="text" autocomplete="name" placeholder="Your name" required>
+          </label>
+          <label>
+            Email address
+            <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </label>
+          <label>
+            Phone number
+            <input name="phone" type="tel" autocomplete="tel" placeholder="+55 11 00000-0000">
+          </label>
+        </div>
+        <label class="booking-note">
+          Tell me about the project
+          <textarea name="notes" rows="4" placeholder="Location, mood, references, or special requirements..."></textarea>
+        </label>
+        <div class="booking-submit-row">
+          <p><span id="booking-price">$600</span> <small>Deposit may apply</small></p>
+          <button type="submit">Request appointment <span>↗</span></button>
+        </div>
+        <p class="booking-status" id="booking-status" role="status"></p>
+      </form>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <p class="eyebrow reveal">Start a project</p>
+      <h2 id="contact-title" class="reveal">Let’s create<br><em>something real.</em></h2>
+      <div class="contact-row reveal">
+        <a class="email-link" href="mailto:hello@roodone.com">hello@roodone.com <span>↗</span></a>
+        <div class="socials"><a href="#" aria-label="Instagram">Instagram</a><a href="#" aria-label="Behance">Behance</a><a href="#" aria-label="Pinterest">Pinterest</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#top" aria-label="Roodone home">
+      <img class="brand-logo" src="logo/roodone-logo.png" alt="Roodone Photography">
+    </a>
+    <p>© 2026 Roodone Studio</p>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <dialog class="lightbox" aria-label="Project preview">
+    <button class="lightbox-close" type="button" aria-label="Close preview">Close ×</button>
+    <img src="" alt="">
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

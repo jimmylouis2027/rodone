@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Roodone portfolio administration." />
+  <title>Roodone — Studio Admin</title>
+  <link rel="icon" type="image/png" href="logo/roodone-logo.png" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <main class="login-view" id="login-view">
+    <a class="back-link" href="index.html" aria-label="Return to portfolio">← View portfolio</a>
+
+    <section class="login-panel" aria-labelledby="login-title">
+      <div class="brand-lockup">
+        <img class="brand-logo" src="logo/roodone-logo.png" alt="Roodone Photography">
+        <span class="admin-label">STUDIO ADMIN</span>
+      </div>
+
+      <header class="login-header">
+        <p class="eyebrow">Private workspace</p>
+        <h1 id="login-title">Welcome <em>back.</em></h1>
+      </header>
+
+      <form class="login-form" id="login-form">
+        <label>
+          Email address
+          <input id="email" name="email" type="email" autocomplete="email" value="admin@roodone.com" required>
+        </label>
+        <label>
+          Password
+          <span class="password-wrap">
+            <input id="password" name="password" type="password" autocomplete="current-password" value="portfolio2026" required>
+            <button class="password-toggle" type="button" aria-label="Show password">Show</button>
+          </span>
+        </label>
+        <label class="remember-row">
+          <input name="remember" type="checkbox">
+          <span>Keep me signed in</span>
+        </label>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <button class="login-button" type="submit">Enter studio <span>↗</span></button>
+      </form>
+
+      <p class="demo-note">Demo access: <strong>admin@roodone.com</strong> / <strong>portfolio2026</strong></p>
+    </section>
+
+    <aside class="login-art" aria-label="Studio preview">
+      <img src="portrait/studio.jpg" alt="Woman posing in a studio portrait">
+      <p>Workspace / 2026</p>
+    </aside>
+  </main>
+
+  <section class="dashboard" id="dashboard" hidden aria-labelledby="dashboard-title">
+    <aside class="sidebar">
+      <a class="brand-lockup" href="index.html" aria-label="Open public portfolio">
+        <img class="brand-logo" src="logo/roodone-logo.png" alt="Roodone Photography">
+        <span class="admin-label">STUDIO ADMIN</span>
+      </a>
+
+      <nav class="side-nav" aria-label="Admin navigation">
+        <button class="nav-item active" type="button" data-view="overview">Overview</button>
+        <button class="nav-item" type="button" data-view="projects">Projects <b id="project-count">5</b></button>
+        <button class="nav-item" type="button" data-view="messages">Messages <b>3</b></button>
+        <button class="nav-item" type="button" data-view="appointments">Appointments <b id="appointment-count">0</b></button>
+        <button class="nav-item" type="button" data-view="settings">Settings</button>
+      </nav>
+
+      <button class="logout-button" id="logout-button" type="button">Log out <span>↗</span></button>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">Studio overview</p>
+          <h1 id="dashboard-title">Good morning, Roodone.</h1>
+        </div>
+        <button class="new-project-button" id="new-project-button" type="button">+ New project</button>
+      </header>
+
+      <section class="view active-view" id="overview-view">
+        <div class="stats-grid">
+          <article class="stat-card"><p>Published projects</p><strong id="published-count">5</strong><span>Portfolio</span></article>
+          <article class="stat-card"><p>Monthly inquiries</p><strong>12</strong><span class="positive">↑ 18% this month</span></article>
+          <article class="stat-card"><p>Portfolio views</p><strong>2.8k</strong><span>Last 30 days</span></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel recent-panel">
+            <div class="panel-heading"><h2>Recent projects</h2><button type="button" data-go="projects">View all</button></div>
+            <div class="project-table" id="project-table">
+              <button class="project-row" type="button"><img src="portrait/portrait.jpg" alt="Portrait project preview"><span><strong>Still</strong><small>Portrait</small></span><em>Published</em><time>Jun 12</time></button>
+              <button class="project-row" type="button"><img src="portrait/outdoor.jpg" alt="Outdoor project preview"><span><strong>Between</strong><small>Travel</small></span><em>Published</em><time>May 28</time></button>
+              <button class="project-row" type="button"><img src="portrait/graduation.jpg" alt="Graduation project preview"><span><strong>Nouvelle</strong><small>Fashion</small></span><em>Draft</em><time>May 14</time></button>
+            </div>
+          </section>
+
+          <section class="panel activity-panel">
+            <div class="panel-heading"><h2>Recent activity</h2></div>
+            <ol class="activity-list">
+              <li><span></span><p><strong>Editorial inquiry</strong><small>Marina Alves · 18 min ago</small></p></li>
+              <li><span></span><p><strong>Project “Still” viewed</strong><small>148 views · 2 hr ago</small></p></li>
+              <li><span></span><p><strong>Portrait update published</strong><small>Yesterday, 16:42</small></p></li>
+            </ol>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="projects-view" hidden>
+        <div class="panel project-manager">
+          <div class="panel-heading"><h2>All projects</h2><button type="button" id="add-project-inline">+ Add project</button></div>
+          <div class="manager-grid" id="manager-grid"></div>
+        </div>
+      </section>
+
+      <section class="view" id="messages-view" hidden>
+        <div class="panel messages-panel">
+          <div class="panel-heading"><h2>Inquiries</h2></div>
+          <article class="message"><button type="button" aria-label="Open message from Marina Alves"><span>MA</span><p><strong>Marina Alves</strong><small>Editorial campaign — June 2026</small></p><time>18m</time></button></article>
+          <article class="message"><button type="button" aria-label="Open message from Gabriel"><span>GS</span><p><strong>Gabriel Santos</strong><small>Portrait session availability</small></p><time>2h</time></button></article>
+          <article class="message"><button type="button" aria-label="Open message from Studio N"><span>SN</span><p><strong>Studio Norte</strong><small>Commercial photography proposal</small></p><time>1d</time></button></article>
+        </div>
+      </section>
+
+      <section class="view" id="settings-view" hidden>
+        <div class="settings-grid">
+          <form class="panel settings-form" id="settings-form">
+            <h2>Studio profile</h2>
+            <label>Display name<input name="name" value="Roodone"></label>
+            <label>Contact email<input name="email" type="email" value="hello@roodone.com"></label>
+            <label>Short biography<textarea name="bio" rows="5">Portrait and editorial photographer drawn to quiet gestures, imperfect spaces and ordinary moments.</textarea></label>
+            <button class="save-button" type="submit">Save changes</button>
+          </form>
+          <aside class="panel account-panel"><h2>Account</h2><p><span>Signed in as</span><strong>admin@roodone.com</strong></p><p><span>Role</span><strong>Administrator</strong></p></aside>
+        </div>
+      </section>
+
+      <section class="view" id="appointments-view" hidden>
+        <div class="panel appointments-panel">
+          <div class="panel-heading">
+            <h2>Appointments</h2>
+            <div class="appointment-filters" role="group" aria-label="Filter appointments">
+              <button type="button" class="appointment-filter active" data-status="All">All</button>
+              <button type="button" class="appointment-filter" data-status="Pending">Pending</button>
+              <button type="button" class="appointment-filter" data-status="Confirmed">Confirmed</button>
+              <button type="button" class="appointment-filter" data-status="Declined">Declined</button>
+            </div>
+          </div>
+          <div class="appointment-list" id="appointment-list"></div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <dialog class="project-dialog" id="project-dialog">
+    <form method="dialog" id="project-form">
+      <div class="dialog-heading"><div><p class="eyebrow">Portfolio item</p><h2>New project</h2></div><button type="button" id="dialog-close" aria-label="Close dialog">×</button></div>
+      <label>Project title<input name="title" placeholder="Ex. Afternoon light" required></label>
+      <label>Category<select name="category"><option>Portrait</option><option>Fashion</option><option>Travel</option><option>Editorial</option></select></label>
+      <label>Image URL<input name="image" type="url" value="portrait/portrait.jpg" required></label>
+      <button class="save-button" type="submit">Publish project</button>
+    </form>
+  </dialog>
+
+  <script src="admin.js"></script>
+</body>
+</html>
