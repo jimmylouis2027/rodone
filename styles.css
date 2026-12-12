@@ -57,7 +57,7 @@ button { font: inherit; }
 
 .hero {
   min-height: calc(100vh - 88px);
-  padding: 5.5vw 4.2vw 4vw;
+  padding: 7vw 4.2vw 4vw;
   display: grid;
   grid-template-columns: 42% 43% 15%;
   align-items: end;
@@ -67,7 +67,7 @@ button { font: inherit; }
 .hero-copy { align-self: start; position: relative; z-index: 2; }
 .eyebrow { margin: 0 0 26px; text-transform: uppercase; font-size: 10px; letter-spacing: 0.19em; font-weight: 600; }
 .hero h1, h2 { margin: 0; font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.045em; }
-.hero h1 { font-size: clamp(74px, 8vw, 132px); line-height: 0.78; }
+.hero h1 { font-size: clamp(64px, 6.8vw, 108px); line-height: 0.82; }
 em { font-weight: 500; }
 .hero h1 em { display: block; color: var(--orange); margin-left: 0.75em; }
 .hero-image { height: 70vh; max-height: 690px; margin-left: -3vw; position: relative; text-decoration: none; overflow: hidden; }
@@ -279,7 +279,7 @@ footer > a:last-child { justify-self: end; text-decoration: none; font-size: 11p
 
 @media (max-width: 1200px) {
   .hero { grid-template-columns: 40% 48% 12%; }
-  .hero h1 { font-size: clamp(68px, 9vw, 110px); }
+  .hero h1 { font-size: clamp(60px, 7vw, 92px); }
   .hero-aside { padding-left: 2vw; }
   .about { grid-template-columns: 10% 45% 45%; }
   .booking { grid-template-columns: 34% 66%; }
@@ -394,9 +394,9 @@ footer > a:last-child { justify-self: end; text-decoration: none; font-size: 11p
     background: currentColor;
     transform: rotate(90deg);
   }
-  .hero { min-height: auto; grid-template-columns: 1fr 1fr; padding-top: 54px; }
+  .hero { min-height: auto; grid-template-columns: 1fr 1fr; padding-top: 88px; }
   .hero-copy { grid-column: 1 / -1; margin-bottom: 36px; }
-  .hero h1 { font-size: clamp(65px, 17vw, 110px); }
+  .hero h1 { font-size: clamp(56px, 12vw, 88px); }
   .hero-image { grid-column: 1 / -1; width: 78%; height: 70vh; max-height: 620px; margin: 0 0 0 auto; }
   .hero-carousel { grid-column: 1 / -1; width: 78%; height: 70vh; max-height: 620px; margin: 0 0 0 auto; }
   .hero-aside { position: absolute; left: 4.2vw; bottom: 9vh; max-width: 180px; }
@@ -420,10 +420,10 @@ footer > a:last-child { justify-self: end; text-decoration: none; font-size: 11p
   .brand-logo { height: 38px; max-width: 190px; }
   .nav-links { inset: 68px 0 0; height: calc(100dvh - 68px); padding: 16px 16px 24px; }
   .nav-links a { min-height: 54px; font-size: 22px; }
-  .hero { min-height: calc(100dvh - 68px); padding: 38px 16px 56px; }
+  .hero { min-height: calc(100dvh - 68px); padding: 88px 16px 56px; }
   .hero-copy { margin-bottom: 24px; }
   .eyebrow { margin-bottom: 18px; }
-  .hero h1 { font-size: clamp(46px, 14vw, 64px); line-height: .88; }
+  .hero h1 { font-size: clamp(42px, 12vw, 58px); line-height: .88; }
   .hero h1 em { margin-left: .25em; }
   .hero-image { width: 86%; height: min(58dvh, 520px); max-height: none; margin-top: 12px; }
   .hero-carousel { width: 86%; height: min(58dvh, 520px); max-height: none; margin-top: 12px; }
@@ -472,7 +472,7 @@ footer > a:last-child { justify-self: end; text-decoration: none; font-size: 11p
 }
 
 @media (max-width: 380px) {
-  .hero h1 { font-size: 14vw; }
+  .hero h1 { font-size: 12vw; }
   .hero-image { width: 92%; }
   .section-heading h2, .booking-heading h2 { font-size: 36px; }
   .about h2 { font-size: 38px; }
