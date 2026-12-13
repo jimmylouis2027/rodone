@@ -62,6 +62,8 @@
       <nav class="side-nav" aria-label="Admin navigation">
         <button class="nav-item active" type="button" data-view="overview">Overview</button>
         <button class="nav-item" type="button" data-view="projects">Projects <b id="project-count">5</b></button>
+        <button class="nav-item" type="button" data-view="categories">Categories <b id="category-count">4</b></button>
+        <button class="nav-item" type="button" data-view="services">Services <b id="service-count">3</b></button>
         <button class="nav-item" type="button" data-view="messages">Messages <b>3</b></button>
         <button class="nav-item" type="button" data-view="appointments">Appointments <b id="appointment-count">0</b></button>
         <button class="nav-item" type="button" data-view="settings">Settings</button>
@@ -114,6 +116,47 @@
         </div>
       </section>
 
+      <section class="view" id="categories-view" hidden>
+        <div class="panel categories-panel">
+          <div class="panel-heading"><h2>Manage categories</h2></div>
+          <div class="categories-content">
+            <p class="category-help">Add categories for future projects. Removing a category does not change existing projects.</p>
+            <form class="category-form" id="category-form">
+              <label for="category-name">New category</label>
+              <div>
+                <input id="category-name" name="category" type="text" maxlength="40" placeholder="Ex. Documentary" required>
+                <button class="save-button" type="submit">Add category</button>
+              </div>
+            </form>
+            <p class="category-feedback" id="category-feedback" role="status" aria-live="polite"></p>
+            <ul class="category-list" id="category-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="services-view" hidden>
+        <div class="panel services-panel">
+          <div class="panel-heading"><h2>Manage services &amp; prices</h2></div>
+          <div class="services-content">
+            <p class="service-help">Prices are in USD. Removing a service only affects future bookings; existing appointments keep their saved service.</p>
+            <form class="service-form" id="service-form">
+              <div class="service-form-fields">
+                <label for="service-name">Service name
+                  <input id="service-name" name="name" type="text" maxlength="60" placeholder="Ex. Wedding session" required>
+                </label>
+                <label for="service-price">Price (USD)
+                  <input id="service-price" name="price" type="number" min="0" step="0.01" placeholder="600" required>
+                </label>
+              </div>
+              <label class="service-quote-option"><input id="service-custom-quote" name="customQuote" type="checkbox"><span>Custom quote</span></label>
+              <button class="save-button" type="submit">Add service</button>
+            </form>
+            <p class="service-feedback" id="service-feedback" role="status" aria-live="polite"></p>
+            <ul class="service-list" id="service-list"></ul>
+          </div>
+        </div>
+      </section>
+
       <section class="view" id="messages-view" hidden>
         <div class="panel messages-panel">
           <div class="panel-heading"><h2>Inquiries</h2></div>
@@ -157,7 +200,7 @@
     <form method="dialog" id="project-form">
       <div class="dialog-heading"><div><p class="eyebrow">Portfolio item</p><h2>New project</h2></div><button type="button" id="dialog-close" aria-label="Close dialog">×</button></div>
       <label>Project title<input name="title" placeholder="Ex. Afternoon light" required></label>
-      <label>Category<select name="category"><option>Portrait</option><option>Fashion</option><option>Travel</option><option>Editorial</option></select></label>
+      <label>Category<select name="category" id="project-category" required></select></label>
       <label>Image URL<input name="image" type="url" value="portrait/portrait.jpg" required></label>
       <button class="save-button" type="submit">Publish project</button>
     </form>

@@ -70,16 +70,79 @@ if (bookingForm) {
   const serviceInput = bookingForm.querySelector('[name="service"]');
   const priceOutput = document.getElementById('booking-price');
   const statusOutput = document.getElementById('booking-status');
+  const submitButton = bookingForm.querySelector('button[type="submit"]');
+  const defaultServices = [
+    { name: 'Portrait session', price: 600 },
+    { name: 'Editorial shoot', price: 1200 },
+    { name: 'Commercial campaign', price: null }
+  ];
   const today = new Date();
   const todayISO = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split('T')[0];
   dateInput.min = todayISO;
   dateInput.value = todayISO;
 
-  serviceInput.addEventListener('change', () => {
-    if (serviceInput.value.includes('Commercial')) priceOutput.textContent = 'Custom quote';
-    else if (serviceInput.value.includes('Editorial')) priceOutput.textContent = '$1.200';
-    else priceOutput.textContent = '$600';
+  function getBookingServices() {
+    const savedServices = localStorage.getItem('roodone-admin-services');
+    if (savedServices === null) return [...defaultServices];
+
+    try {
+      const services = JSON.parse(savedServices);
+      return Array.isArray(services)
+        ? services.filter((service) => service
+          && typeof service.name === 'string'
+          && service.name.trim()
+          && (service.price === null || (Number.isFinite(service.price) && service.price >= 0)))
+          .map((service) => ({ name: service.name.trim(), price: service.price }))
+        : [...defaultServices];
+    } catch {
+      return [...defaultServices];
+    }
+  }
+
+  function formatBookingPrice(price) {
+    return `$${price.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+  }
+
+  let bookingServices = [];
+
+  function updateBookingPrice() {
+    const service = bookingServices.find((item) => item.name === serviceInput.value);
+    priceOutput.textContent = service
+      ? service.price === null ? 'Custom quote' : formatBookingPrice(service.price)
+      : 'Unavailable';
+  }
+
+  function renderBookingServices() {
+    const selectedService = serviceInput.value;
+    bookingServices = getBookingServices();
+    serviceInput.replaceChildren();
+
+    if (!bookingServices.length) {
+      serviceInput.add(new Option('No services available', ''));
+      serviceInput.disabled = true;
+      submitButton.disabled = true;
+      priceOutput.textContent = 'Unavailable';
+      return;
+    }
+
+    bookingServices.forEach((service) => {
+      const price = service.price === null ? 'Custom quote' : `from ${formatBookingPrice(service.price)}`;
+      serviceInput.add(new Option(`${service.name} — ${price}`, service.name));
+    });
+
+    serviceInput.disabled = false;
+    submitButton.disabled = false;
+    serviceInput.value = bookingServices.some((service) => service.name === selectedService)
+      ? selectedService
+      : bookingServices[0].name;
+    updateBookingPrice();
+  }
+
+  serviceInput.addEventListener('change', updateBookingPrice);
+  window.addEventListener('storage', (event) => {
+    if (event.key === 'roodone-admin-services') renderBookingServices();
   });
+  renderBookingServices();
 
   bookingForm.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -103,6 +166,7 @@ if (bookingForm) {
 
     statusOutput.textContent = `Appointment requested — reference ${appointment.id}.`;
     bookingForm.reset();
+    updateBookingPrice();
     dateInput.min = todayISO;
     dateInput.value = todayISO;
   });

@@ -52,6 +52,8 @@ const navItems = document.querySelectorAll('.nav-item');
 const views = {
   overview: document.getElementById('overview-view'),
   projects: document.getElementById('projects-view'),
+  categories: document.getElementById('categories-view'),
+  services: document.getElementById('services-view'),
   messages: document.getElementById('messages-view'),
   appointments: document.getElementById('appointments-view'),
   settings: document.getElementById('settings-view')
@@ -74,8 +76,195 @@ document.querySelectorAll('[data-go]').forEach((button) => {
 
 const dialog = document.getElementById('project-dialog');
 const projectForm = document.getElementById('project-form');
+const categoryForm = document.getElementById('category-form');
+const categoryList = document.getElementById('category-list');
+const categoryFeedback = document.getElementById('category-feedback');
+const serviceForm = document.getElementById('service-form');
+const serviceList = document.getElementById('service-list');
+const serviceFeedback = document.getElementById('service-feedback');
+const servicePriceInput = document.getElementById('service-price');
+const serviceQuoteInput = document.getElementById('service-custom-quote');
+const DEFAULT_CATEGORIES = ['Portrait', 'Fashion', 'Travel', 'Editorial'];
+const DEFAULT_SERVICES = [
+  { name: 'Portrait session', price: 600 },
+  { name: 'Editorial shoot', price: 1200 },
+  { name: 'Commercial campaign', price: null }
+];
+
+function getCategories() {
+  const savedCategories = localStorage.getItem('roodone-admin-categories');
+  if (savedCategories === null) return [...DEFAULT_CATEGORIES];
+
+  try {
+    const categories = JSON.parse(savedCategories);
+    return Array.isArray(categories)
+      ? categories.filter((category) => typeof category === 'string' && category.trim()).map((category) => category.trim())
+      : [...DEFAULT_CATEGORIES];
+  } catch {
+    return [...DEFAULT_CATEGORIES];
+  }
+}
+
+function saveCategories(categories) {
+  localStorage.setItem('roodone-admin-categories', JSON.stringify(categories));
+}
+
+function renderCategories() {
+  const categories = getCategories();
+  document.getElementById('category-count').textContent = categories.length;
+  categoryList.innerHTML = categories.length
+    ? categories.map((category) => `
+      <li>
+        <span>${escapeHTML(category)}</span>
+        <button class="delete-category" type="button" data-category="${escapeHTML(category)}">Delete</button>
+      </li>
+    `).join('')
+    : '<li class="category-empty">No categories yet. Add one above.</li>';
+}
+
+function renderProjectCategoryOptions() {
+  const select = document.getElementById('project-category');
+  const selectedCategory = select.value;
+  const categories = getCategories();
+  select.innerHTML = categories.length
+    ? categories.map((category) => `<option value="${escapeHTML(category)}">${escapeHTML(category)}</option>`).join('')
+    : '<option value="">Add a category first</option>';
+  select.disabled = categories.length === 0;
+  projectForm.querySelector('[type="submit"]').disabled = categories.length === 0;
+  if (categories.includes(selectedCategory)) select.value = selectedCategory;
+}
+
+function getServices() {
+  const savedServices = localStorage.getItem('roodone-admin-services');
+  if (savedServices === null) return [...DEFAULT_SERVICES];
+
+  try {
+    const services = JSON.parse(savedServices);
+    return Array.isArray(services)
+      ? services.filter((service) => service
+        && typeof service.name === 'string'
+        && service.name.trim()
+        && (service.price === null || (Number.isFinite(service.price) && service.price >= 0)))
+        .map((service) => ({ name: service.name.trim(), price: service.price }))
+      : [...DEFAULT_SERVICES];
+  } catch {
+    return [...DEFAULT_SERVICES];
+  }
+}
+
+function saveServices(services) {
+  localStorage.setItem('roodone-admin-services', JSON.stringify(services));
+}
+
+function formatServicePrice(price) {
+  return price === null ? 'Custom quote' : `$${price.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+}
+
+function renderServices() {
+  const services = getServices();
+  document.getElementById('service-count').textContent = services.length;
+  serviceList.innerHTML = services.length
+    ? services.map((service) => `
+      <li>
+        <div><strong>${escapeHTML(service.name)}</strong><small>${formatServicePrice(service.price)}</small></div>
+        <button class="delete-service" type="button" data-service="${escapeHTML(service.name)}">Delete</button>
+      </li>
+    `).join('')
+    : '<li class="service-empty">No services yet. Add one above.</li>';
+}
+
+serviceQuoteInput.addEventListener('change', () => {
+  servicePriceInput.disabled = serviceQuoteInput.checked;
+  servicePriceInput.required = !serviceQuoteInput.checked;
+});
+
+serviceForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const nameInput = serviceForm.elements.name;
+  const name = nameInput.value.trim();
+  const price = serviceQuoteInput.checked ? null : servicePriceInput.valueAsNumber;
+
+  if (!name) {
+    serviceFeedback.textContent = 'Enter a service name.';
+    nameInput.focus();
+    return;
+  }
+
+  if (price !== null && (!Number.isFinite(price) || price < 0)) {
+    serviceFeedback.textContent = 'Enter a valid price or choose Custom quote.';
+    servicePriceInput.focus();
+    return;
+  }
+
+  const services = getServices();
+  if (services.some((service) => service.name.toLocaleLowerCase() === name.toLocaleLowerCase())) {
+    serviceFeedback.textContent = 'This service already exists.';
+    nameInput.focus();
+    return;
+  }
+
+  services.push({ name, price });
+  saveServices(services);
+  renderServices();
+  serviceForm.reset();
+  servicePriceInput.disabled = false;
+  servicePriceInput.required = true;
+  serviceFeedback.textContent = 'Service added.';
+});
+
+serviceList.addEventListener('click', (event) => {
+  const button = event.target.closest('.delete-service');
+  if (!button) return;
+
+  const services = getServices().filter((service) => service.name !== button.dataset.service);
+  saveServices(services);
+  renderServices();
+  serviceFeedback.textContent = 'Service removed. Existing appointments keep their saved service.';
+});
+
+categoryForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const input = categoryForm.elements.category;
+  const category = input.value.trim();
+
+  if (!category) {
+    categoryFeedback.textContent = 'Enter a category name.';
+    input.focus();
+    return;
+  }
+
+  const categories = getCategories();
+  if (categories.some((existing) => existing.toLocaleLowerCase() === category.toLocaleLowerCase())) {
+    categoryFeedback.textContent = 'This category already exists.';
+    input.focus();
+    return;
+  }
+
+  categories.push(category);
+  saveCategories(categories);
+  renderCategories();
+  renderProjectCategoryOptions();
+  categoryForm.reset();
+  categoryFeedback.textContent = 'Category added.';
+});
+
+categoryList.addEventListener('click', (event) => {
+  const button = event.target.closest('.delete-category');
+  if (!button) return;
+
+  const categories = getCategories().filter((category) => category !== button.dataset.category);
+  saveCategories(categories);
+  renderCategories();
+  renderProjectCategoryOptions();
+  categoryFeedback.textContent = 'Category removed. Existing projects keep their saved labels.';
+});
+
+renderCategories();
+renderProjectCategoryOptions();
+renderServices();
 
 function openProjectDialog() {
+  renderProjectCategoryOptions();
   dialog.showModal();
 }
 
@@ -181,6 +370,16 @@ function formatAppointmentDate(dateString) {
   };
 }
 
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[character]);
+}
+
 function renderAppointments() {
   const appointments = getAppointments();
   const list = document.getElementById('appointment-list');
@@ -198,6 +397,13 @@ function renderAppointments() {
   list.innerHTML = visible.map((appointment) => {
     const date = formatAppointmentDate(appointment.date);
     const statusClass = appointment.status.toLowerCase();
+    const phone = String(appointment.phone || '').trim();
+    const phoneDigits = phone.replace(/\D/g, '');
+    const whatsappNumber = phoneDigits.length === 8 ? `509${phoneDigits}` : phoneDigits;
+    const phoneContent = whatsappNumber.length >= 8 && whatsappNumber.length <= 15
+      ? `<a class="appointment-phone" href="https://wa.me/${whatsappNumber}" target="_blank" rel="noopener noreferrer" aria-label="Contact via WhatsApp">${escapeHTML(phone)}</a>`
+      : `<span class="appointment-phone unavailable">${phone ? escapeHTML(phone) : 'Not provided'}</span>`;
+
     return `
       <article class="appointment-card">
         <div class="appointment-date"><strong>${date.day}</strong><small>${date.month}</small></div>
@@ -208,6 +414,8 @@ function renderAppointments() {
         <div class="appointment-meta">
           <span>${appointment.time}</span>
           <span>${appointment.email}</span>
+          <span class="appointment-phone-label">Phone</span>
+          ${phoneContent}
           <em class="appointment-status ${statusClass}">${appointment.status}</em>
         </div>
         <div class="appointment-actions">
