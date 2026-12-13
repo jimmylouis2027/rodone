@@ -31,7 +31,7 @@
         <label>
           Password
           <span class="password-wrap">
-            <input id="password" name="password" type="password" autocomplete="current-password" value="portfolio2026" required>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
             <button class="password-toggle" type="button" aria-label="Show password">Show</button>
           </span>
         </label>
@@ -43,7 +43,7 @@
         <button class="login-button" type="submit">Enter studio <span>↗</span></button>
       </form>
 
-      <p class="demo-note">Demo access: <strong>admin@roodone.com</strong> / <strong>portfolio2026</strong></p>
+      <p class="demo-note" id="demo-note">First login: <strong>admin@roodone.com</strong> / <strong>portfolio2026</strong></p>
     </section>
 
     <aside class="login-art" aria-label="Studio preview">
@@ -80,6 +80,17 @@
         </div>
         <button class="new-project-button" id="new-project-button" type="button">+ New project</button>
       </header>
+
+      <div class="appointment-notification" id="appointment-notification" role="status" aria-live="polite" hidden>
+        <div class="appointment-notification-copy">
+          <strong>New appointment received</strong>
+          <span id="appointment-notification-message"></span>
+        </div>
+        <div class="appointment-notification-actions">
+          <button type="button" id="notification-view-button">View appointments</button>
+          <button type="button" id="notification-dismiss-button" aria-label="Dismiss notification">×</button>
+        </div>
+      </div>
 
       <section class="view active-view" id="overview-view">
         <div class="stats-grid">
@@ -176,6 +187,15 @@
             <button class="save-button" type="submit">Save changes</button>
           </form>
           <aside class="panel account-panel"><h2>Account</h2><p><span>Signed in as</span><strong>admin@roodone.com</strong></p><p><span>Role</span><strong>Administrator</strong></p></aside>
+          <form class="panel settings-form" id="password-form">
+            <h2>Change password</h2>
+            <label>Current password<input name="currentPassword" type="password" autocomplete="current-password" required></label>
+            <label>New password<input name="newPassword" type="password" autocomplete="new-password" minlength="8" required></label>
+            <label>Confirm new password<input name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required></label>
+            <p class="password-feedback" id="password-feedback" role="status" aria-live="polite"></p>
+            <button class="save-button" type="submit">Update password</button>
+            <small class="password-storage-note">This demo stores the password in this browser only. Secure cross-device accounts require a backend.</small>
+          </form>
         </div>
       </section>
 

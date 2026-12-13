@@ -18,23 +18,144 @@ navLinks.querySelectorAll('a').forEach((link) => {
   });
 });
 
-const filters = document.querySelectorAll('.filter');
-const projects = document.querySelectorAll('.project');
+const filterContainer = document.querySelector('.filters');
+const gallery = document.querySelector('.gallery');
+const initialProjectCards = [...gallery.querySelectorAll('.project')].map((element) => {
+  const image = element.querySelector('img');
+  const title = element.querySelector('.project-meta h3').textContent.trim();
+  const category = element.querySelector('.project-meta p').textContent.split(' · ')[0].trim();
+  return { element, title, category, image: image.getAttribute('src') };
+});
+let revealObserver;
 
-filters.forEach((filter) => {
-  filter.addEventListener('click', () => {
-    filters.forEach((item) => item.classList.remove('active'));
-    filter.classList.add('active');
-    const category = filter.dataset.filter;
-
-    projects.forEach((project) => {
-      const visible = category === 'all' || project.dataset.category === category;
-      project.classList.toggle('hidden', !visible);
-    });
+function filterProjects(category) {
+  filterContainer.querySelectorAll('.filter').forEach((filter) => {
+    filter.classList.toggle('active', filter.dataset.filter === category);
   });
+  gallery.querySelectorAll('.project').forEach((project) => {
+    project.classList.toggle('hidden', category !== 'all' && project.dataset.category !== category);
+  });
+}
+
+filterContainer.addEventListener('click', (event) => {
+  const filter = event.target.closest('.filter');
+  if (filter) filterProjects(filter.dataset.filter);
 });
 
-const revealObserver = new IntersectionObserver((entries) => {
+function createProjectCard(project, index) {
+  const layouts = ['project-tall', 'project-wide', 'project-square'];
+  const article = document.createElement('article');
+  article.className = `project ${layouts[index % layouts.length]} reveal`;
+
+  const imageButton = document.createElement('button');
+  imageButton.type = 'button';
+  imageButton.className = 'project-image';
+  imageButton.setAttribute('aria-label', `Open ${project.title} project`);
+
+  const image = document.createElement('img');
+  image.src = project.image;
+  image.alt = `${project.title}, ${project.category} photography by Roodone`;
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  imageButton.append(image);
+
+  const openLabel = document.createElement('span');
+  openLabel.className = 'project-open';
+  openLabel.textContent = 'View';
+  imageButton.append(openLabel);
+
+  const metadata = document.createElement('div');
+  metadata.className = 'project-meta';
+  const title = document.createElement('h3');
+  title.textContent = project.title;
+  const category = document.createElement('p');
+  category.textContent = project.category;
+  metadata.append(title, category);
+  article.append(imageButton, metadata);
+  return article;
+}
+
+function renderProjectFilters(projects) {
+  const activeFilter = filterContainer.querySelector('.filter.active');
+  const previousCategory = activeFilter ? activeFilter.dataset.filter : 'all';
+  const categoryLabels = new Map();
+  projects.forEach((project) => {
+    const key = project.category.toLocaleLowerCase();
+    if (!categoryLabels.has(key)) categoryLabels.set(key, project.category);
+  });
+
+  filterContainer.replaceChildren();
+  const allFilter = document.createElement('button');
+  allFilter.className = 'filter';
+  allFilter.type = 'button';
+  allFilter.dataset.filter = 'all';
+  allFilter.textContent = 'All';
+  filterContainer.append(allFilter);
+
+  categoryLabels.forEach((label, key) => {
+    const filter = document.createElement('button');
+    filter.className = 'filter';
+    filter.type = 'button';
+    filter.dataset.filter = key;
+    filter.textContent = label;
+    filterContainer.append(filter);
+  });
+
+  const nextActiveFilter = previousCategory === 'all' || categoryLabels.has(previousCategory)
+    ? previousCategory
+    : 'all';
+  filterProjects(nextActiveFilter);
+}
+
+function renderAdminProjects() {
+  const savedProjects = localStorage.getItem('roodone-admin-projects');
+  if (savedProjects === null) return;
+
+  let projects;
+  try {
+    const parsedProjects = JSON.parse(savedProjects);
+    if (!Array.isArray(parsedProjects)) return;
+    projects = parsedProjects.filter((project) => project
+      && typeof project.title === 'string'
+      && typeof project.category === 'string'
+      && typeof project.image === 'string');
+  } catch {
+    return;
+  }
+
+  const usedInitialCards = new Set();
+  gallery.replaceChildren();
+  projects.forEach((project, index) => {
+    const categoryKey = project.category.trim().toLocaleLowerCase();
+    const initialCard = initialProjectCards.find((card) => !usedInitialCards.has(card.element)
+      && card.title === project.title
+      && card.category.toLocaleLowerCase() === categoryKey
+      && card.image === project.image);
+    const card = initialCard
+      ? initialCard.element
+      : createProjectCard(project, index);
+    if (initialCard) usedInitialCards.add(initialCard.element);
+    card.dataset.category = categoryKey;
+    gallery.append(card);
+  });
+
+  if (!projects.length) {
+    const emptyState = document.createElement('p');
+    emptyState.className = 'gallery-empty';
+    emptyState.textContent = 'No projects to display yet.';
+    gallery.append(emptyState);
+  }
+
+  renderProjectFilters(projects);
+  if (revealObserver) gallery.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
+}
+
+renderAdminProjects();
+window.addEventListener('storage', (event) => {
+  if (event.key === 'roodone-admin-projects') renderAdminProjects();
+});
+
+revealObserver = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
     if (entry.isIntersecting) {
       entry.target.classList.add('visible');
@@ -49,13 +170,13 @@ const lightbox = document.querySelector('.lightbox');
 const lightboxImage = lightbox.querySelector('img');
 const closeLightbox = document.querySelector('.lightbox-close');
 
-document.querySelectorAll('.project-image').forEach((button) => {
-  button.addEventListener('click', () => {
-    const image = button.querySelector('img');
-    lightboxImage.src = image.src;
-    lightboxImage.alt = image.alt;
-    lightbox.showModal();
-  });
+gallery.addEventListener('click', (event) => {
+  const button = event.target.closest('.project-image');
+  if (!button) return;
+  const image = button.querySelector('img');
+  lightboxImage.src = image.src;
+  lightboxImage.alt = image.alt;
+  lightbox.showModal();
 });
 
 closeLightbox.addEventListener('click', () => lightbox.close());

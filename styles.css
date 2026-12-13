@@ -87,6 +87,7 @@ em { font-weight: 500; }
 .filter { border: 0; background: none; cursor: pointer; padding: 5px 0; font-size: 11px; opacity: 0.48; border-bottom: 1px solid transparent; }
 .filter.active { opacity: 1; border-bottom-color: var(--ink); }
 .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(12px, 2vw, 28px); row-gap: clamp(28px, 4vw, 64px); align-items: start; }
+.gallery-empty { grid-column: 1 / -1; margin: 0; padding: 28px 0; font-size: 13px; opacity: .62; }
 .project { transition: opacity 300ms ease, transform 300ms ease; }
 .project.hidden { display: none; }
 .project-tall,
@@ -276,6 +277,7 @@ footer > a:last-child { justify-self: end; text-decoration: none; font-size: 11p
 }
 .booking-submit-row button span { font-size: 16px; }
 .booking-status { min-height: 18px; margin: 0; padding: 0 18px 14px; color: var(--blue); font-size: 11px; }
+.booking-status:not(:empty) { margin-top: 12px; padding: 12px 18px; border-left: 2px solid var(--blue); background: rgba(49,87,213,.08); }
 
 @media (max-width: 1200px) {
   .hero { grid-template-columns: 40% 48% 12%; }

@@ -4,9 +4,23 @@ const loginForm = document.getElementById('login-form');
 const formError = document.getElementById('form-error');
 const passwordInput = document.getElementById('password');
 const passwordToggle = document.querySelector('.password-toggle');
+const demoNote = document.getElementById('demo-note');
 
 const DEMO_EMAIL = 'admin@roodone.com';
-const DEMO_PASSWORD = 'portfolio2026';
+const DEFAULT_ADMIN_PASSWORD = 'portfolio2026';
+const ADMIN_PASSWORD_KEY = 'roodone-admin-password';
+
+function getAdminPassword() {
+  return localStorage.getItem(ADMIN_PASSWORD_KEY) || DEFAULT_ADMIN_PASSWORD;
+}
+
+function updateDemoNote() {
+  if (localStorage.getItem(ADMIN_PASSWORD_KEY)) {
+    demoNote.textContent = 'Use your updated studio password to sign in.';
+  }
+}
+
+updateDemoNote();
 
 function showDashboard() {
   loginView.hidden = true;
@@ -31,7 +45,7 @@ loginForm.addEventListener('submit', (event) => {
   const email = String(data.get('email')).trim().toLowerCase();
   const password = String(data.get('password'));
 
-  if (email !== DEMO_EMAIL || password !== DEMO_PASSWORD) {
+  if (email !== DEMO_EMAIL || password !== getAdminPassword()) {
     formError.textContent = 'Incorrect email or password.';
     return;
   }
@@ -285,10 +299,16 @@ const defaultProjects = [
 ];
 
 function getProjects() {
+  const savedProjects = localStorage.getItem('roodone-admin-projects');
+  if (savedProjects === null) return defaultProjects.map((project) => ({ ...project }));
+
   try {
-    return JSON.parse(localStorage.getItem('roodone-admin-projects')) || defaultProjects;
+    const projects = JSON.parse(savedProjects);
+    return Array.isArray(projects)
+      ? projects
+      : defaultProjects.map((project) => ({ ...project }));
   } catch {
-    return defaultProjects;
+    return defaultProjects.map((project) => ({ ...project }));
   }
 }
 
@@ -346,6 +366,51 @@ document.getElementById('settings-form').addEventListener('submit', (event) => {
   const original = button.textContent;
   button.textContent = 'Saved ✓';
   setTimeout(() => { button.textContent = original; }, 1600);
+});
+
+const passwordForm = document.getElementById('password-form');
+const passwordFeedback = document.getElementById('password-feedback');
+
+passwordForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const currentPassword = passwordForm.elements.currentPassword.value;
+  const newPassword = passwordForm.elements.newPassword.value;
+  const confirmPassword = passwordForm.elements.confirmPassword.value;
+
+  if (currentPassword !== getAdminPassword()) {
+    passwordFeedback.textContent = 'Current password is incorrect.';
+    passwordForm.elements.currentPassword.focus();
+    return;
+  }
+
+  if (newPassword.length < 8) {
+    passwordFeedback.textContent = 'New password must be at least 8 characters.';
+    passwordForm.elements.newPassword.focus();
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    passwordFeedback.textContent = 'New passwords do not match.';
+    passwordForm.elements.confirmPassword.focus();
+    return;
+  }
+
+  if (newPassword === currentPassword) {
+    passwordFeedback.textContent = 'Choose a password different from your current one.';
+    passwordForm.elements.newPassword.focus();
+    return;
+  }
+
+  try {
+    localStorage.setItem(ADMIN_PASSWORD_KEY, newPassword);
+  } catch {
+    passwordFeedback.textContent = 'Could not save the password in this browser.';
+    return;
+  }
+
+  passwordForm.reset();
+  passwordFeedback.textContent = 'Password updated. Use it the next time you sign in.';
+  updateDemoNote();
 });
 
 let appointmentFilter = 'All';
@@ -446,4 +511,36 @@ document.querySelectorAll('.appointment-filter').forEach((filter) => {
     document.querySelectorAll('.appointment-filter').forEach((item) => item.classList.toggle('active', item === filter));
     renderAppointments();
   });
+});
+
+const appointmentNotification = document.getElementById('appointment-notification');
+const appointmentNotificationMessage = document.getElementById('appointment-notification-message');
+const knownAppointmentIds = new Set(getAppointments().map((appointment) => appointment.id));
+
+document.getElementById('notification-dismiss-button').addEventListener('click', () => {
+  appointmentNotification.hidden = true;
+});
+
+document.getElementById('notification-view-button').addEventListener('click', () => {
+  appointmentNotification.hidden = true;
+  openView('appointments');
+  document.getElementById('appointments-view').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+window.addEventListener('storage', (event) => {
+  if (event.key !== 'roodone-appointments') return;
+
+  const appointments = getAppointments();
+  const newAppointments = appointments.filter((appointment) => !knownAppointmentIds.has(appointment.id));
+  knownAppointmentIds.clear();
+  appointments.forEach((appointment) => knownAppointmentIds.add(appointment.id));
+  renderAppointments();
+
+  if (!newAppointments.length) return;
+
+  const message = newAppointments.length === 1
+    ? `${newAppointments[0].name} · ${newAppointments[0].service}`
+    : `${newAppointments.length} new appointments received`;
+  appointmentNotificationMessage.textContent = message;
+  appointmentNotification.hidden = false;
 });
