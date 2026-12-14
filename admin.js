@@ -70,6 +70,7 @@ const views = {
   services: document.getElementById('services-view'),
   messages: document.getElementById('messages-view'),
   appointments: document.getElementById('appointments-view'),
+  contacts: document.getElementById('contacts-view'),
   settings: document.getElementById('settings-view')
 };
 
@@ -88,6 +89,88 @@ document.querySelectorAll('[data-go]').forEach((button) => {
   button.addEventListener('click', () => openView(button.dataset.go));
 });
 
+const CONTACTS_KEY = 'roodone-admin-contacts';
+const DEFAULT_CONTACTS = {
+  email: 'hello@roodone.com',
+  instagram: '',
+  facebook: '',
+  pinterest: ''
+};
+const contactsForm = document.getElementById('contacts-form');
+const contactsFeedback = document.getElementById('contacts-feedback');
+
+function getContactSettings() {
+  const savedContacts = localStorage.getItem(CONTACTS_KEY);
+  if (savedContacts === null) return { ...DEFAULT_CONTACTS };
+
+  try {
+    const contacts = JSON.parse(savedContacts);
+    return Object.fromEntries(Object.keys(DEFAULT_CONTACTS).map((key) => [
+      key,
+      contacts && typeof contacts[key] === 'string' ? contacts[key].trim() : ''
+    ]));
+  } catch {
+    return { ...DEFAULT_CONTACTS };
+  }
+}
+
+function contactFormValues() {
+  return Object.fromEntries(Object.keys(DEFAULT_CONTACTS).map((key) => [
+    key,
+    contactsForm.elements.namedItem(key).value.trim()
+  ]));
+}
+
+function persistContactSettings(contacts) {
+  try {
+    localStorage.setItem(CONTACTS_KEY, JSON.stringify(contacts));
+    contactsFeedback.textContent = 'Contacts saved and published.';
+    return true;
+  } catch {
+    contactsFeedback.textContent = 'Could not save contacts in this browser.';
+    return false;
+  }
+}
+
+Object.entries(getContactSettings()).forEach(([key, value]) => {
+  contactsForm.elements.namedItem(key).value = value;
+});
+
+contactsForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const contacts = contactFormValues();
+
+  if (contacts.email && !contactsForm.elements.namedItem('email').checkValidity()) {
+    contactsFeedback.textContent = 'Enter a valid email address.';
+    contactsForm.elements.namedItem('email').focus();
+    return;
+  }
+
+  for (const key of ['instagram', 'facebook', 'pinterest']) {
+    if (!contacts[key]) continue;
+    try {
+      const url = new URL(contacts[key]);
+      if (url.protocol !== 'https:' && url.protocol !== 'http:') throw new Error('Unsupported URL protocol.');
+    } catch {
+      contactsFeedback.textContent = `Enter a valid http or https URL for ${key}.`;
+      contactsForm.elements.namedItem(key).focus();
+      return;
+    }
+  }
+
+  persistContactSettings(contacts);
+});
+
+contactsForm.querySelectorAll('[data-clear-contact]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const key = button.dataset.clearContact;
+    const contacts = getContactSettings();
+    contacts[key] = '';
+    contactsForm.elements.namedItem(key).value = '';
+    persistContactSettings(contacts);
+  });
+});
+
 const dialog = document.getElementById('project-dialog');
 const projectForm = document.getElementById('project-form');
 const categoryForm = document.getElementById('category-form');
@@ -98,11 +181,27 @@ const serviceList = document.getElementById('service-list');
 const serviceFeedback = document.getElementById('service-feedback');
 const servicePriceInput = document.getElementById('service-price');
 const serviceQuoteInput = document.getElementById('service-custom-quote');
+const serviceDescriptionInput = document.getElementById('service-description');
 const DEFAULT_CATEGORIES = ['Portrait', 'Fashion', 'Travel', 'Editorial'];
 const DEFAULT_SERVICES = [
-  { name: 'Portrait session', price: 600 },
-  { name: 'Editorial shoot', price: 1200 },
-  { name: 'Commercial campaign', price: null }
+  {
+    name: 'Editorial shoot',
+    title: 'Editorial',
+    description: 'Stories and visual narratives for magazines, publishers and independent journals.',
+    price: 1200
+  },
+  {
+    name: 'Portrait session',
+    title: 'Portrait',
+    description: 'Personal, artistic portraits for artists, makers and private clients.',
+    price: 600
+  },
+  {
+    name: 'Commercial campaign',
+    title: 'Commercial',
+    description: 'Campaign and brand imagery with a natural, considered visual point of view.',
+    price: null
+  }
 ];
 
 function getCategories() {
@@ -159,7 +258,20 @@ function getServices() {
         && typeof service.name === 'string'
         && service.name.trim()
         && (service.price === null || (Number.isFinite(service.price) && service.price >= 0)))
-        .map((service) => ({ name: service.name.trim(), price: service.price }))
+        .map((service) => {
+          const name = service.name.trim();
+          const defaultService = DEFAULT_SERVICES.find((item) => item.name === name);
+          return {
+            name,
+            title: typeof service.title === 'string' && service.title.trim()
+              ? service.title.trim()
+              : defaultService?.title || name,
+            description: typeof service.description === 'string' && service.description.trim()
+              ? service.description.trim()
+              : defaultService?.description || '',
+            price: service.price
+          };
+        })
       : [...DEFAULT_SERVICES];
   } catch {
     return [...DEFAULT_SERVICES];
@@ -180,7 +292,11 @@ function renderServices() {
   serviceList.innerHTML = services.length
     ? services.map((service) => `
       <li>
-        <div><strong>${escapeHTML(service.name)}</strong><small>${formatServicePrice(service.price)}</small></div>
+        <div>
+          <strong>${escapeHTML(service.title || service.name)}</strong>
+          <small>${escapeHTML(service.name)} · ${formatServicePrice(service.price)}</small>
+          ${service.description ? `<p>${escapeHTML(service.description)}</p>` : ''}
+        </div>
         <button class="delete-service" type="button" data-service="${escapeHTML(service.name)}">Delete</button>
       </li>
     `).join('')
@@ -196,6 +312,7 @@ serviceForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const nameInput = serviceForm.elements.name;
   const name = nameInput.value.trim();
+  const description = serviceDescriptionInput.value.trim();
   const price = serviceQuoteInput.checked ? null : servicePriceInput.valueAsNumber;
 
   if (!name) {
@@ -217,7 +334,12 @@ serviceForm.addEventListener('submit', (event) => {
     return;
   }
 
-  services.push({ name, price });
+  services.push({
+    name,
+    title: name,
+    description,
+    price
+  });
   saveServices(services);
   renderServices();
   serviceForm.reset();
@@ -347,17 +469,52 @@ renderProjects();
 projectForm.addEventListener('submit', (event) => {
   event.preventDefault();
   const data = new FormData(projectForm);
-  const projects = getProjects();
-  projects.unshift({
-    title: String(data.get('title')).trim(),
-    category: String(data.get('category')),
-    image: String(data.get('image')).trim()
-  });
-  saveProjects(projects);
-  renderProjects();
-  projectForm.reset();
-  dialog.close();
-  openView('projects');
+  const feedback = document.getElementById('project-feedback');
+  const photo = data.get('photo');
+  const url = String(data.get('image') || '').trim();
+
+  if (!(photo instanceof File) || photo.size === 0) {
+    if (!url) {
+      feedback.textContent = 'Choose a photo or enter an image URL.';
+      return;
+    }
+    publishProject(url);
+    return;
+  }
+
+  if (photo.size > 4 * 1024 * 1024) {
+    feedback.textContent = 'Choose an image smaller than 4 MB.';
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = () => publishProject(String(reader.result));
+  reader.onerror = () => {
+    feedback.textContent = 'Could not read the selected photo.';
+  };
+  reader.readAsDataURL(photo);
+
+  function publishProject(image) {
+    const projects = getProjects();
+    projects.unshift({
+      title: String(data.get('title')).trim(),
+      category: String(data.get('category')),
+      image
+    });
+
+    try {
+      saveProjects(projects);
+    } catch {
+      feedback.textContent = 'The photo is too large for browser storage. Use a smaller image or an URL.';
+      return;
+    }
+
+    renderProjects();
+    projectForm.reset();
+    feedback.textContent = '';
+    dialog.close();
+    openView('projects');
+  }
 });
 
 document.getElementById('settings-form').addEventListener('submit', (event) => {

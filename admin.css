@@ -140,6 +140,8 @@ button { color: inherit; }
 .service-form-fields { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(140px, .7fr); gap: 12px; }
 .service-form-fields label { display: block; margin-bottom: 14px; text-transform: uppercase; font-size: 9px; letter-spacing: .1em; }
 .service-form-fields input { width: 100%; height: 44px; margin-top: 8px; border: 1px solid var(--line); background: rgba(250,249,245,.62); padding: 0 12px; font-size: 12px; }
+.service-description-field { display: block; margin-bottom: 14px; text-transform: uppercase; font-size: 9px; letter-spacing: .1em; }
+.service-description-field textarea { width: 100%; margin-top: 8px; resize: vertical; border: 1px solid var(--line); background: rgba(250,249,245,.62); padding: 10px 12px; font-size: 12px; line-height: 1.5; }
 .service-quote-option { display: flex; align-items: center; gap: 8px; margin: 4px 0 16px; font-size: 11px; cursor: pointer; }
 .service-quote-option input { width: 15px; height: 15px; margin: 0; accent-color: var(--blue); }
 .service-feedback { min-height: 18px; margin: 0; color: var(--blue); font-size: 11px; }
@@ -148,6 +150,7 @@ button { color: inherit; }
 .service-list li > div { display: flex; flex-direction: column; gap: 4px; }
 .service-list strong { font-size: 12px; font-weight: 600; }
 .service-list small { font-size: 10px; opacity: .58; }
+.service-list li > div p { max-width: 520px; margin: 2px 0 8px; font-size: 10px; line-height: 1.5; opacity: .72; }
 .service-list button { min-height: 34px; border: 1px solid var(--line); background: transparent; padding: 0 12px; cursor: pointer; font-size: 10px; }
 .service-list button:hover { border-color: var(--blue); color: var(--blue); }
 .service-empty { padding: 16px 0; font-size: 11px; opacity: .58; }
@@ -163,6 +166,15 @@ button { color: inherit; }
 .settings-form h2, .account-panel h2 { margin: 0 0 24px; font-family: var(--font-serif); font-size: 24px; font-weight: 500; }
 .settings-form label { display: block; margin-bottom: 18px; text-transform: uppercase; font-size: 9px; letter-spacing: .1em; }
 .settings-form input, .settings-form textarea { width: 100%; margin-top: 8px; border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 10px 0; outline: none; font-size: 12px; letter-spacing: 0; resize: vertical; }
+.contacts-panel { max-width: 760px; }
+.contacts-form { padding: 20px; }
+.contacts-help { margin: 0 0 22px; font-size: 11px; line-height: 1.6; opacity: .62; }
+.contacts-form label { display: block; margin-bottom: 18px; text-transform: uppercase; font-size: 9px; letter-spacing: .1em; }
+.contact-input-row { display: flex; align-items: center; gap: 12px; }
+.contacts-form input { min-width: 0; flex: 1; height: 44px; margin-top: 8px; border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 10px 0; outline: none; font-size: 12px; letter-spacing: 0; }
+.remove-contact { min-height: 34px; margin-top: 8px; border: 1px solid var(--line); background: transparent; padding: 0 12px; cursor: pointer; font-size: 10px; }
+.remove-contact:hover { border-color: var(--blue); color: var(--blue); }
+.contacts-feedback { min-height: 18px; margin: 0 0 10px; color: var(--blue); font-size: 11px; }
 .password-feedback { min-height: 18px; margin: 0 0 10px; color: var(--blue); font-size: 11px; }
 .password-storage-note { display: block; margin-top: 14px; font-size: 9px; line-height: 1.6; opacity: .58; }
 .save-button { height: 44px; border: 0; background: var(--ink); color: var(--white); padding: 0 18px; cursor: pointer; font-size: 10px; }
@@ -178,6 +190,9 @@ button { color: inherit; }
 .dialog-heading button { width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: none; cursor: pointer; }
 .project-dialog label { display: block; margin-bottom: 16px; text-transform: uppercase; font-size: 9px; letter-spacing: .1em; }
 .project-dialog input, .project-dialog select { width: 100%; height: 46px; margin-top: 7px; border: 0; border-bottom: 1px solid var(--line); background: transparent; font-size: 12px; letter-spacing: 0; outline: none; }
+.project-dialog input[type="file"] { height: auto; padding: 8px 0; }
+.project-image-or { margin: -4px 0 12px; font-size: 10px; opacity: .58; }
+.project-feedback { min-height: 18px; margin: 0; color: var(--blue); font-size: 11px; }
 .project-dialog .save-button { width: 100%; margin-top: 10px; }
 
 /* Appointment management */
@@ -344,6 +359,8 @@ button { color: inherit; }
   .message button > span { width: 38px; height: 38px; }
   .settings-grid { grid-template-columns: 1fr; }
   .settings-form input, .settings-form textarea { font-size: 16px; }
+  .contacts-form { padding: 16px 12px; }
+  .contacts-form input { font-size: 16px; }
   .appointment-filters { max-width: 100%; overflow-x: auto; }
   .appointment-filter { flex: 0 0 auto; }
   .appointment-list { padding-inline: 12px; }

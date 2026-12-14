@@ -66,6 +66,7 @@
         <button class="nav-item" type="button" data-view="services">Services <b id="service-count">3</b></button>
         <button class="nav-item" type="button" data-view="messages">Messages <b>3</b></button>
         <button class="nav-item" type="button" data-view="appointments">Appointments <b id="appointment-count">0</b></button>
+        <button class="nav-item" type="button" data-view="contacts">Contacts</button>
         <button class="nav-item" type="button" data-view="settings">Settings</button>
       </nav>
 
@@ -159,6 +160,9 @@
                   <input id="service-price" name="price" type="number" min="0" step="0.01" placeholder="600" required>
                 </label>
               </div>
+              <label class="service-description-field" for="service-description">Public description
+                <textarea id="service-description" name="description" rows="3" maxlength="240" placeholder="Short description shown on the portfolio"></textarea>
+              </label>
               <label class="service-quote-option"><input id="service-custom-quote" name="customQuote" type="checkbox"><span>Custom quote</span></label>
               <button class="save-button" type="submit">Add service</button>
             </form>
@@ -199,6 +203,41 @@
         </div>
       </section>
 
+      <section class="view" id="contacts-view" hidden>
+        <div class="panel contacts-panel">
+          <div class="panel-heading"><h2>Portfolio contacts</h2></div>
+          <form class="contacts-form" id="contacts-form" novalidate>
+            <p class="contacts-help">Add or update the contact links shown on the public portfolio. Leave a field empty to remove it.</p>
+            <label>Email address
+              <span class="contact-input-row">
+                <input name="email" type="email" autocomplete="email" placeholder="hello@example.com">
+                <button class="remove-contact" type="button" data-clear-contact="email">Remove</button>
+              </span>
+            </label>
+            <label>Instagram URL
+              <span class="contact-input-row">
+                <input name="instagram" type="url" placeholder="https://instagram.com/yourname">
+                <button class="remove-contact" type="button" data-clear-contact="instagram">Remove</button>
+              </span>
+            </label>
+            <label>Facebook URL
+              <span class="contact-input-row">
+                <input name="facebook" type="url" placeholder="https://facebook.com/yourpage">
+                <button class="remove-contact" type="button" data-clear-contact="facebook">Remove</button>
+              </span>
+            </label>
+            <label>Pinterest URL
+              <span class="contact-input-row">
+                <input name="pinterest" type="url" placeholder="https://pinterest.com/yourname">
+                <button class="remove-contact" type="button" data-clear-contact="pinterest">Remove</button>
+              </span>
+            </label>
+            <p class="contacts-feedback" id="contacts-feedback" role="status" aria-live="polite"></p>
+            <button class="save-button" type="submit">Save contacts</button>
+          </form>
+        </div>
+      </section>
+
       <section class="view" id="appointments-view" hidden>
         <div class="panel appointments-panel">
           <div class="panel-heading">
@@ -221,7 +260,10 @@
       <div class="dialog-heading"><div><p class="eyebrow">Portfolio item</p><h2>New project</h2></div><button type="button" id="dialog-close" aria-label="Close dialog">×</button></div>
       <label>Project title<input name="title" placeholder="Ex. Afternoon light" required></label>
       <label>Category<select name="category" id="project-category" required></select></label>
-      <label>Image URL<input name="image" type="url" value="portrait/portrait.jpg" required></label>
+      <label>Photo from computer<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <p class="project-image-or">or use an existing image URL</p>
+      <label>Image URL<input name="image" type="text" placeholder="portrait/portrait.jpg"></label>
+      <p class="project-feedback" id="project-feedback" role="alert"></p>
       <button class="save-button" type="submit">Publish project</button>
     </form>
   </dialog>

@@ -184,6 +184,161 @@ lightbox.addEventListener('click', (event) => {
   if (event.target === lightbox) lightbox.close();
 });
 
+const serviceList = document.querySelector('.services .service-list');
+
+const defaultPublicServices = [
+  {
+    name: 'Editorial shoot',
+    title: 'Editorial',
+    description: 'Stories and visual narratives for magazines, publishers and independent journals.',
+    price: 1200
+  },
+  {
+    name: 'Portrait session',
+    title: 'Portrait',
+    description: 'Personal, artistic portraits for artists, makers and private clients.',
+    price: 600
+  },
+  {
+    name: 'Commercial campaign',
+    title: 'Commercial',
+    description: 'Campaign and brand imagery with a natural, considered visual point of view.',
+    price: null
+  }
+];
+
+function getPublicServices() {
+  const savedServices = localStorage.getItem('roodone-admin-services');
+  if (savedServices === null) return [...defaultPublicServices];
+
+  try {
+    const services = JSON.parse(savedServices);
+    return Array.isArray(services)
+      ? services.filter((service) => service
+        && typeof service.name === 'string'
+        && service.name.trim()
+        && (service.price === null || (Number.isFinite(service.price) && service.price >= 0)))
+        .map((service) => {
+          const name = service.name.trim();
+          const defaultService = defaultPublicServices.find((item) => item.name === name);
+          return {
+            name,
+            title: typeof service.title === 'string' && service.title.trim()
+              ? service.title.trim()
+              : defaultService?.title || name,
+            description: typeof service.description === 'string' && service.description.trim()
+              ? service.description.trim()
+              : defaultService?.description || '',
+            price: service.price
+          };
+        })
+      : [...defaultPublicServices];
+  } catch {
+    return [...defaultPublicServices];
+  }
+}
+
+function formatPublicServicePrice(price) {
+  return price === null
+    ? 'Tailored quote'
+    : `From $${price.toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+}
+
+function renderPublicServices() {
+  if (!serviceList) return;
+  const services = getPublicServices();
+  serviceList.replaceChildren();
+
+  if (!services.length) {
+    const emptyState = document.createElement('p');
+    emptyState.className = 'service-empty';
+    emptyState.textContent = 'No services available.';
+    serviceList.append(emptyState);
+    return;
+  }
+
+  services.forEach((service, index) => {
+    const article = document.createElement('article');
+    article.className = 'service reveal';
+
+    const number = document.createElement('span');
+    number.textContent = String(index + 1).padStart(2, '0');
+    const title = document.createElement('h3');
+    title.textContent = service.title;
+    const description = document.createElement('p');
+    description.textContent = service.description;
+    const price = document.createElement('b');
+    price.textContent = formatPublicServicePrice(service.price);
+
+    article.append(number, title, description, price);
+    serviceList.append(article);
+  });
+
+  serviceList.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
+}
+
+renderPublicServices();
+window.addEventListener('storage', (event) => {
+  if (event.key === 'roodone-admin-services') renderPublicServices();
+});
+
+const CONTACTS_KEY = 'roodone-admin-contacts';
+const defaultContacts = {
+  email: 'hello@roodone.com',
+  instagram: '',
+  facebook: '',
+  pinterest: ''
+};
+
+function getPublicContacts() {
+  const savedContacts = localStorage.getItem(CONTACTS_KEY);
+  if (savedContacts === null) return { ...defaultContacts };
+
+  try {
+    const contacts = JSON.parse(savedContacts);
+    return Object.fromEntries(Object.keys(defaultContacts).map((key) => [
+      key,
+      contacts && typeof contacts[key] === 'string' ? contacts[key].trim() : ''
+    ]));
+  } catch {
+    return { ...defaultContacts };
+  }
+}
+
+function renderPublicContacts() {
+  const contacts = getPublicContacts();
+  const emailLink = document.getElementById('contact-email-link');
+  if (emailLink) {
+    emailLink.hidden = !contacts.email;
+    emailLink.href = contacts.email ? `mailto:${contacts.email}` : '';
+    const label = document.createTextNode(contacts.email);
+    const arrow = emailLink.querySelector('span');
+    emailLink.replaceChildren(label);
+    if (contacts.email && arrow) emailLink.append(arrow);
+  }
+
+  document.querySelectorAll('#contact-social-links [data-social]').forEach((link) => {
+    const url = contacts[link.dataset.social];
+    let safeUrl = '';
+    if (url) {
+      try {
+        const parsedUrl = new URL(url);
+        if (parsedUrl.protocol === 'https:' || parsedUrl.protocol === 'http:') safeUrl = parsedUrl.href;
+      } catch {
+        safeUrl = '';
+      }
+    }
+
+    link.hidden = !safeUrl;
+    link.href = safeUrl || '#';
+  });
+}
+
+renderPublicContacts();
+window.addEventListener('storage', (event) => {
+  if (event.key === CONTACTS_KEY) renderPublicContacts();
+});
+
 const bookingForm = document.getElementById('booking-form');
 
 if (bookingForm) {
