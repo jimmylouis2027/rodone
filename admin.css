@@ -2,8 +2,7 @@
   --ink: #171717;
   --paper: #f1eee6;
   --white: #faf9f5;
-  --orange: #3157d5;
-  --blue: #3157d5;
+  --orange: #a46f52;
   --line: rgba(23,23,23,.14);
   --font-sans: "Avenir Next", "Helvetica Neue", Inter, "Segoe UI", Arial, sans-serif;
   --font-serif: "Avenir Next", "Helvetica Neue", Inter, "Segoe UI", Arial, sans-serif;
@@ -15,8 +14,8 @@ html, body { margin: 0; min-height: 100%; }
 body {
   color: var(--ink);
   background:
-    radial-gradient(circle at 82% 8%, rgba(49, 87, 213, 0.12), transparent 28rem),
-    linear-gradient(135deg, rgba(49, 87, 213, 0.035), rgba(49, 87, 213, 0.08)),
+    radial-gradient(circle at 82% 8%, rgba(164, 111, 82, 0.12), transparent 28rem),
+    linear-gradient(135deg, rgba(164, 111, 82, 0.035), rgba(164, 111, 82, 0.08)),
     var(--paper);
   background-attachment: fixed;
   font-family: var(--font-sans);
@@ -74,7 +73,7 @@ button { color: inherit; }
   gap: 16px;
   padding: 16px;
   border: 1px solid var(--line);
-  border-left: 3px solid var(--blue);
+  border-left: 3px solid var(--orange);
   background: var(--white);
   box-shadow: 0 12px 36px rgba(23,23,23,.16);
 }
@@ -127,11 +126,11 @@ button { color: inherit; }
 .category-form > div { display: flex; gap: 10px; }
 .category-form input { flex: 1; min-width: 0; height: 44px; border: 1px solid var(--line); background: rgba(250,249,245,.62); padding: 0 12px; font-size: 12px; }
 .category-form .save-button { flex: 0 0 auto; }
-.category-feedback { min-height: 18px; margin: 0; color: var(--blue); font-size: 11px; }
+.category-feedback { min-height: 18px; margin: 0; color: var(--orange); font-size: 11px; }
 .category-list { list-style: none; margin: 0; padding: 0; }
 .category-list li { min-height: 52px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px; }
 .category-list button { min-height: 34px; border: 1px solid var(--line); background: transparent; padding: 0 12px; cursor: pointer; font-size: 10px; }
-.category-list button:hover { border-color: var(--blue); color: var(--blue); }
+.category-list button:hover { border-color: var(--orange); color: var(--orange); }
 .category-empty { padding: 16px 0; border-top: 1px solid var(--line); font-size: 11px; opacity: .58; }
 .services-panel { max-width: 760px; }
 .services-content { padding: 20px; }
@@ -143,8 +142,8 @@ button { color: inherit; }
 .service-description-field { display: block; margin-bottom: 14px; text-transform: uppercase; font-size: 9px; letter-spacing: .1em; }
 .service-description-field textarea { width: 100%; margin-top: 8px; resize: vertical; border: 1px solid var(--line); background: rgba(250,249,245,.62); padding: 10px 12px; font-size: 12px; line-height: 1.5; }
 .service-quote-option { display: flex; align-items: center; gap: 8px; margin: 4px 0 16px; font-size: 11px; cursor: pointer; }
-.service-quote-option input { width: 15px; height: 15px; margin: 0; accent-color: var(--blue); }
-.service-feedback { min-height: 18px; margin: 0; color: var(--blue); font-size: 11px; }
+.service-quote-option input { width: 15px; height: 15px; margin: 0; accent-color: var(--orange); }
+.service-feedback { min-height: 18px; margin: 0; color: var(--orange); font-size: 11px; }
 .service-list { list-style: none; margin: 0; padding: 0; }
 .service-list li { min-height: 58px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .service-list li > div { display: flex; flex-direction: column; gap: 4px; }
@@ -152,7 +151,7 @@ button { color: inherit; }
 .service-list small { font-size: 10px; opacity: .58; }
 .service-list li > div p { max-width: 520px; margin: 2px 0 8px; font-size: 10px; line-height: 1.5; opacity: .72; }
 .service-list button { min-height: 34px; border: 1px solid var(--line); background: transparent; padding: 0 12px; cursor: pointer; font-size: 10px; }
-.service-list button:hover { border-color: var(--blue); color: var(--blue); }
+.service-list button:hover { border-color: var(--orange); color: var(--orange); }
 .service-empty { padding: 16px 0; font-size: 11px; opacity: .58; }
 .save-button:disabled { cursor: not-allowed; opacity: .55; }
 .messages-panel { max-width: 760px; }
@@ -173,9 +172,9 @@ button { color: inherit; }
 .contact-input-row { display: flex; align-items: center; gap: 12px; }
 .contacts-form input { min-width: 0; flex: 1; height: 44px; margin-top: 8px; border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 10px 0; outline: none; font-size: 12px; letter-spacing: 0; }
 .remove-contact { min-height: 34px; margin-top: 8px; border: 1px solid var(--line); background: transparent; padding: 0 12px; cursor: pointer; font-size: 10px; }
-.remove-contact:hover { border-color: var(--blue); color: var(--blue); }
-.contacts-feedback { min-height: 18px; margin: 0 0 10px; color: var(--blue); font-size: 11px; }
-.password-feedback { min-height: 18px; margin: 0 0 10px; color: var(--blue); font-size: 11px; }
+.remove-contact:hover { border-color: var(--orange); color: var(--orange); }
+.contacts-feedback { min-height: 18px; margin: 0 0 10px; color: var(--orange); font-size: 11px; }
+.password-feedback { min-height: 18px; margin: 0 0 10px; color: var(--orange); font-size: 11px; }
 .password-storage-note { display: block; margin-top: 14px; font-size: 9px; line-height: 1.6; opacity: .58; }
 .save-button { height: 44px; border: 0; background: var(--ink); color: var(--white); padding: 0 18px; cursor: pointer; font-size: 10px; }
 .account-panel { padding: 20px; }
@@ -192,7 +191,7 @@ button { color: inherit; }
 .project-dialog input, .project-dialog select { width: 100%; height: 46px; margin-top: 7px; border: 0; border-bottom: 1px solid var(--line); background: transparent; font-size: 12px; letter-spacing: 0; outline: none; }
 .project-dialog input[type="file"] { height: auto; padding: 8px 0; }
 .project-image-or { margin: -4px 0 12px; font-size: 10px; opacity: .58; }
-.project-feedback { min-height: 18px; margin: 0; color: var(--blue); font-size: 11px; }
+.project-feedback { min-height: 18px; margin: 0; color: var(--orange); font-size: 11px; }
 .project-dialog .save-button { width: 100%; margin-top: 10px; }
 
 /* Appointment management */
@@ -225,7 +224,7 @@ button { color: inherit; }
   background: rgba(250,249,245,.62);
   transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
 }
-.appointment-card:hover { transform: translateY(-2px); border-color: rgba(49,87,213,.34); background: rgba(250,249,245,.88); }
+.appointment-card:hover { transform: translateY(-2px); border-color: rgba(164,111,82,.34); background: rgba(250,249,245,.88); }
 .appointment-card:last-child { border-bottom: 1px solid var(--line); }
 .appointment-date {
   width: 64px;
@@ -235,16 +234,16 @@ button { color: inherit; }
   color: var(--white);
 }
 .appointment-date strong { color: var(--white); font-size: 28px; }
-.appointment-date small { color: var(--blue); }
+.appointment-date small { color: var(--orange); }
 .appointment-info strong { font-size: 20px; }
 .appointment-info small { margin-top: 7px; font-size: 10px; }
 .appointment-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; min-width: 0; }
 .appointment-meta span { font-size: 10px; }
 .appointment-phone-label { margin-top: 2px; opacity: .58; }
-.appointment-phone { color: var(--blue); font-size: 10px; overflow-wrap: anywhere; }
-.appointment-phone:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.appointment-phone { color: var(--orange); font-size: 10px; overflow-wrap: anywhere; }
+.appointment-phone:focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 .appointment-phone.unavailable { opacity: .58; }
-.appointment-status { margin-top: 2px; border: 1px solid rgba(49,87,213,.12); }
+.appointment-status { margin-top: 2px; border: 1px solid rgba(164,111,82,.12); }
 .appointment-status.confirmed { border-color: rgba(80,120,55,.12); }
 .appointment-status.declined { border-color: rgba(23,23,23,.08); }
 .appointment-actions { align-items: center; }
@@ -255,7 +254,7 @@ button { color: inherit; }
   transition: background 180ms ease, color 180ms ease;
 }
 .appointment-actions button:hover { background: var(--ink); color: var(--white); }
-.appointment-actions .confirm { border-color: var(--blue); background: var(--blue); }
+.appointment-actions .confirm { border-color: var(--orange); background: var(--orange); }
 .appointment-actions .confirm:hover { background: var(--ink); border-color: var(--ink); }
 .appointment-empty { min-height: 210px; border: 1px solid var(--line); background: rgba(250,249,245,.62); }
 

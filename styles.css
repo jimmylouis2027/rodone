@@ -2,8 +2,7 @@
   --ink: #161616;
   --paper: #f3f0e8;
   --white: #fbfaf6;
-  --orange: #3157d5;
-  --blue: #3157d5;
+  --orange: #a46f52;
   --line: rgba(22, 22, 22, 0.16);
   --font-sans: "Avenir Next", "Helvetica Neue", Inter, "Segoe UI", Arial, sans-serif;
   --font-serif: "Avenir Next", "Helvetica Neue", Inter, "Segoe UI", Arial, sans-serif;
@@ -15,8 +14,8 @@ body {
   margin: 0;
   color: var(--ink);
   background:
-    radial-gradient(circle at 82% 12%, rgba(49, 87, 213, 0.12), transparent 32rem),
-    linear-gradient(135deg, rgba(49, 87, 213, 0.035), rgba(49, 87, 213, 0.09)),
+    radial-gradient(circle at 82% 12%, rgba(164, 111, 82, 0.12), transparent 32rem),
+    linear-gradient(135deg, rgba(164, 111, 82, 0.035), rgba(164, 111, 82, 0.09)),
     var(--paper);
   background-attachment: fixed;
   font-family: var(--font-sans);
@@ -179,7 +178,7 @@ footer > a:last-child { justify-self: end; text-decoration: none; font-size: 11p
 .hero-slide.active img { transform: scale(1.06); filter: saturate(.92); }
 .carousel-controls { position: absolute; right: 16px; top: 16px; z-index: 4; display: flex; gap: 6px; }
 .carousel-controls button { width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.58); border-radius: 50%; background: rgba(22,22,22,.18); color: white; backdrop-filter: blur(8px); cursor: pointer; }
-.carousel-controls button:hover { background: var(--blue); border-color: var(--blue); }
+.carousel-controls button:hover { background: var(--orange); border-color: var(--orange); }
 .carousel-dots { position: absolute; right: 18px; bottom: 45px; z-index: 4; display: flex; gap: 7px; }
 .carousel-dot { width: 16px; height: 2px; border: 0; padding: 0; background: rgba(255,255,255,.48); cursor: pointer; transition: width 220ms ease, background 220ms ease; }
 .carousel-dot.active { width: 34px; background: white; }
@@ -193,7 +192,7 @@ footer > a:last-child { justify-self: end; text-decoration: none; font-size: 11p
   gap: 0;
   padding: 9vw 4.2vw;
   background:
-    radial-gradient(circle at 12% 70%, rgba(49,87,213,.20), transparent 24rem),
+    radial-gradient(circle at 12% 70%, rgba(164,111,82,.20), transparent 24rem),
     var(--ink);
   color: var(--white);
 }
@@ -206,7 +205,7 @@ footer > a:last-child { justify-self: end; text-decoration: none; font-size: 11p
   font-weight: 500;
   letter-spacing: -.055em;
 }
-.booking-heading h2 em { display: block; color: var(--blue); margin-left: .35em; }
+.booking-heading h2 em { display: block; color: var(--orange); margin-left: .35em; }
 .booking-form {
   width: 100%;
   background: var(--white);
@@ -251,7 +250,7 @@ footer > a:last-child { justify-self: end; text-decoration: none; font-size: 11p
 .booking-form select { height: 38px; }
 .booking-form input:focus,
 .booking-form select:focus,
-.booking-form textarea:focus { box-shadow: inset 0 -2px var(--blue); }
+.booking-form textarea:focus { box-shadow: inset 0 -2px var(--orange); }
 .booking-form textarea { min-height: 82px; resize: vertical; }
 .booking-note { width: 100%; border-right: 0 !important; }
 .booking-submit-row {
@@ -267,7 +266,7 @@ footer > a:last-child { justify-self: end; text-decoration: none; font-size: 11p
   min-width: 250px;
   height: 56px;
   border: 0;
-  background: var(--blue);
+  background: var(--orange);
   color: white;
   display: flex;
   align-items: center;
@@ -277,8 +276,8 @@ footer > a:last-child { justify-self: end; text-decoration: none; font-size: 11p
   font-size: 11px;
 }
 .booking-submit-row button span { font-size: 16px; }
-.booking-status { min-height: 18px; margin: 0; padding: 0 18px 14px; color: var(--blue); font-size: 11px; }
-.booking-status:not(:empty) { margin-top: 12px; padding: 12px 18px; border-left: 2px solid var(--blue); background: rgba(49,87,213,.08); }
+.booking-status { min-height: 18px; margin: 0; padding: 0 18px 14px; color: var(--orange); font-size: 11px; }
+.booking-status:not(:empty) { margin-top: 12px; padding: 12px 18px; border-left: 2px solid var(--orange); background: rgba(164,111,82,.08); }
 
 @media (max-width: 1200px) {
   .hero { grid-template-columns: 40% 48% 12%; }
@@ -306,7 +305,7 @@ footer > a:last-child { justify-self: end; text-decoration: none; font-size: 11p
     width: 100vw;
     height: calc(100dvh - 72px);
     background:
-      radial-gradient(circle at 82% 8%, rgba(49,87,213,.10), transparent 28rem),
+      radial-gradient(circle at 82% 8%, rgba(164,111,82,.10), transparent 28rem),
       var(--paper);
     display: flex;
     flex-direction: column;
